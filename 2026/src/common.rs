@@ -229,6 +229,29 @@ fn parse_to_map_and_maybe_find<
     (map, found)
 }
 
+pub fn parse_to_set<T: TryFrom<usize> + Eq + Hash>(
+    input: &str,
+    char_in_set: &char,
+) -> HashSet<Point2<T>> {
+    let set = input
+        .lines()
+        .enumerate()
+        .flat_map(|(line_idx, line)| {
+            line.chars()
+                .enumerate()
+                .filter_map(|(c_idx, c)| {
+                    let point = Point2 {
+                        x: c_idx.try_into().ok().unwrap(),
+                        y: line_idx.try_into().ok().unwrap(),
+                    };
+                    if &c == char_in_set { Some(point) } else { None }
+                })
+                .collect_vec()
+        })
+        .collect();
+    set
+}
+
 pub fn parse_to_set_and_find<T: TryFrom<usize> + Eq + Hash>(
     input: &str,
     char_in_set: &char,
@@ -258,7 +281,7 @@ pub fn parse_to_set_and_find<T: TryFrom<usize> + Eq + Hash>(
                 .collect_vec()
         })
         .collect();
-    (set, found.expect("shouldhave found target char in input"))
+    (set, found.expect("should have found target char in input"))
 }
 
 pub fn get_cross_neighbors<T: Integer + Neg<Output = T> + Copy>(
