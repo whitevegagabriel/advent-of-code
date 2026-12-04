@@ -1,6 +1,7 @@
 #![allow(unused_variables)]
 #![feature(pattern)]
 #![feature(binary_heap_into_iter_sorted)]
+#![feature(let_chains)]
 
 pub mod common;
 #[cfg(test)]
